@@ -34,3 +34,6 @@ Twelve years of high-stakes institutional writing and public-facing communicatio
 ---
 
 📩 **[pirikliartan@gmail.com](mailto:pirikliartan@gmail.com)** · [LinkedIn](https://linkedin.com/in/pirikli) · [Instagram: @pirikli_](https://instagram.com/pirikli_)
+
+<div id="hakanai-connect"></div>
+<script async src="https://connect.hakanai.io/embed.js" data-key="8a6f3ced-c27d-4231-8766-d5594788d950"></script>

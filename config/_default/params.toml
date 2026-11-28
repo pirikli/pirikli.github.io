@@ -1,0 +1,372 @@
+
+# ============================================================
+# PIRIKLI — BLOWFISH THEME CONFIGURATION
+# ============================================================
+#
+# Purpose:
+# A multilingual literary home for stories, poetry,
+# essays, reflections and explorations.
+#
+# Site identity and author:
+#   config/_default/languages.en.toml
+#
+# Core Hugo settings:
+#   config/_default/hugo.toml
+#
+# Navigation:
+#   config/_default/menus.en.toml
+#
+# Content:
+#   content/
+#
+# Official documentation:
+#   https://blowfish.page/docs/configuration/
+#   https://blowfish.page/docs/homepage-layout/
+
+
+# ============================================================
+# 1. GLOBAL THEME OPTIONS
+# ============================================================
+
+colorScheme = "blowfish"
+
+# Appearance
+defaultAppearance = "light"
+autoSwitchAppearance = true
+
+# Interface and accessibility
+enableA11y = false
+enableSearch = true
+enableCodeCopy = false
+enableStructuredBreadcrumbs = false
+
+# Email functionality
+replyByEmail = false
+
+# Main content sections
+# Define after establishing the final content structure.
+# Example:
+# mainSections = ["stories", "poetry", "essays", "explorations"]
+
+# Image processing
+disableImageOptimization = false
+disableImageOptimizationMD = false
+disableTextInHeader = false
+
+# Default images
+# defaultBackgroundImage = "images/background.jpg"
+# backgroundCanvas = false
+# defaultFeaturedImage = "images/featured.jpg"
+# defaultSocialImage = "/images/social-preview.jpg"
+
+hotlinkFeatureImage = false
+
+# Image thumbnails
+# thumbnailAspectRatio = "1.5"
+# imagePosition = "50% 50%"
+
+# Navigation and table of contents
+# highlightCurrentMenuArea = true
+# smartTOC = true
+# smartTOCHideUnfocusedChildren = true
+
+# Security and asset fingerprinting
+fingerprintAlgorithm = "sha512"
+
+
+# ============================================================
+# 2. LANGUAGE REDIRECT
+# ============================================================
+
+[languageRedirect]
+  enabled = false
+  storageKey = "blowfish_preferred_language"
+  browserRedirectHomeOnly = true
+  storedLanguageRedirect = true
+
+  # fallbackLanguage = ""
+
+
+# ============================================================
+# 3. SEARCH ENGINE OPTIMISATION
+# ============================================================
+
+[seo]
+  # Front matter descriptions take priority over summaries.
+  # metaDescriptionOrder = ["description", "summary", "site"]
+
+
+# ============================================================
+# 4. HEADER
+# ============================================================
+
+[header]
+  # Options:
+  # basic, fixed, fixed-fill, fixed-gradient,
+  # fixed-fill-blur, floating
+
+  layout = "basic"
+
+  # mobileMenuStyle = "dropdown"
+
+
+# ============================================================
+# 5. FOOTER
+# ============================================================
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = false
+  showScrollToTop = true
+
+
+# ============================================================
+# 6. HOMEPAGE
+# ============================================================
+
+[homepage]
+
+  # Cinematic landing page.
+  # Background image, introduction and real HTML content.
+  # Custom visual styling will be added in assets/css/custom.css.
+
+  layout = "landing"
+
+  # Keep the homepage focused on the author.
+  # Enable recent writing after content sections are ready.
+  showRecent = false
+  showRecentItems = 5
+
+  showMoreLink = false
+  showMoreLinkDest = "/writing/"
+
+  # No card gallery.
+  cardView = false
+  cardViewScreenWidth = false
+
+  # Relevant to other homepage layouts.
+  layoutBackgroundBlur = false
+  disableHeroImageFilter = false
+
+
+# ============================================================
+# 7. INDIVIDUAL ARTICLES
+# ============================================================
+
+[article]
+
+  # Publication information
+  showDate = true
+  showDateOnlyInArticle = false
+  showDateUpdated = false
+
+  # Engagement metrics
+  showViews = false
+  showLikes = false
+
+  # Author information
+  showAuthor = true
+
+  # Featured images
+  showHero = false
+  # heroStyle = "basic"
+
+  # Navigation and reading experience
+  showBreadcrumbs = false
+  showDraftLabel = true
+  showEdit = false
+  editAppendPath = true
+
+  seriesOpened = false
+  showHeadingAnchors = true
+  showPagination = true
+  invertPagination = false
+
+  # Reading information
+  showReadingTime = true
+  showReadingProgress = false
+  showTableOfContents = false
+
+  # Related content
+  # showRelatedContent = false
+  # relatedContentLimit = 3
+
+  # Taxonomies
+  showTaxonomies = false
+  showCategories = false
+  showTags = false
+  showCategoriesInSecondaryColor = false
+  showAuthorsBadges = false
+
+  # Literary presentation
+  showWordCount = false
+  showZenMode = false
+
+  # Social sharing
+  # sharingLinks = [
+  #   "linkedin",
+  #   "email",
+  #   "bluesky",
+  #   "mastodon",
+  #   "reddit",
+  #   "whatsapp",
+  #   "telegram"
+  # ]
+
+  # externalLinkForceNewTab = true
+
+
+# ============================================================
+# 8. CONTENT LISTS
+# ============================================================
+
+[list]
+
+  # Featured images
+  showHero = false
+  # heroStyle = "background"
+
+  # Navigation and presentation
+  showBreadcrumbs = false
+  showSummary = true
+  showTableOfContents = false
+
+  # Engagement metrics
+  showViews = false
+  showLikes = false
+
+  # Text-based literary lists
+  showCards = false
+  orderByWeight = false
+  groupByYear = true
+  cardView = false
+  cardViewScreenWidth = false
+
+  # Comfortable reading width
+  constrainItemsWidth = true
+
+
+# ============================================================
+# 9. SITEMAP
+# ============================================================
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]
+
+
+# ============================================================
+# 10. TAXONOMY PAGES
+# ============================================================
+
+[taxonomy]
+
+  # Avoid unnecessary numerical counts.
+  showTermCount = false
+
+  showHero = false
+  showBreadcrumbs = false
+  showViews = false
+  showLikes = false
+  showTableOfContents = false
+  cardView = false
+
+
+# ============================================================
+# 11. TAXONOMY TERM PAGES
+# ============================================================
+
+[term]
+
+  showHero = false
+  showBreadcrumbs = false
+  showViews = false
+  showLikes = false
+  showTableOfContents = false
+
+  groupByYear = false
+  cardView = false
+  cardViewScreenWidth = false
+
+
+# ============================================================
+# 12. ANALYTICS — OPTIONAL FUTURE INTEGRATIONS
+# ============================================================
+
+[firebase]
+  # apiKey = "XXXXXX"
+  # authDomain = "XXXXXX"
+  # projectId = "XXXXXX"
+  # storageBucket = "XXXXXX"
+  # messagingSenderId = "XXXXXX"
+  # appId = "XXXXXX"
+  # measurementId = "XXXXXX"
+
+
+[fathomAnalytics]
+  # site = "ABC12345"
+  # domain = "yourdomain.com"
+
+
+[umamiAnalytics]
+  # websiteid = "ABC12345"
+  # domain = "yourdomain.com"
+  # dataDomains = "yourdomain.com,yourdomain2.com"
+  # scriptName = ""
+  # enableTrackEvent = true
+  # integrity = "sha384-YOUR_HASH"
+
+
+[selineAnalytics]
+  # token = "XXXXXX"
+  # enableTrackEvent = true
+
+
+# ============================================================
+# 13. SUPPORT AND DONATIONS — OPTIONAL
+# ============================================================
+
+[buymeacoffee]
+  # identifier = ""
+  # globalWidget = true
+  # globalWidgetMessage = "Hello"
+  # globalWidgetColor = "#FFDD00"
+  # globalWidgetPosition = "right"
+
+
+[kofi]
+  # identifier = ""
+  # globalWidget = true
+  # globalWidgetText = "Support me"
+  # globalWidgetBackgroundColor = "#00B9FE"
+  # globalWidgetTextColor = "#FFFFFF"
+
+
+# ============================================================
+# 14. SITE VERIFICATION
+# ============================================================
+
+[verification]
+  # google = ""
+  # bing = ""
+  # pinterest = ""
+  # yandex = ""
+  # fediverse = ""
+
+
+# ============================================================
+# 15. RSS
+# ============================================================
+
+[rssnext]
+  # feedId = ""
+  # userId = ""
+
+
+# ============================================================
+# 16. ADVERTISING — OPTIONAL
+# ============================================================
+
+[advertisement]
+  # adsense = ""

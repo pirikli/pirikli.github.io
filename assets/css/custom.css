@@ -1,4 +1,3 @@
-
 /* =========================================================
    PIRIKLI — CUSTOM STYLES
    Theme: Blowfish v3.11.0
@@ -9,10 +8,10 @@
    03. Homepage editorial introduction
    04. Homepage theme-specific colors
    05. Homepage typography and text shadows
-   06. Global content typography and text shadows
-   07. Responsive adjustments and accessibility
-   08. About page
-   09. Social icon interaction and sizing
+   06. Responsive adjustments and accessibility
+   07. About page
+   08. Social icon interaction and sizing
+   09. Homepage portrait interaction
    ========================================================= */
 
 
@@ -192,8 +191,17 @@ html.dark .homepage-full-bleed article section.prose > ul > li > a {
 
 /* =========================================================
    05. HOMEPAGE TYPOGRAPHY AND TEXT SHADOWS
+   Homepage only — other pages follow Blowfish defaults.
    ========================================================= */
+/* Light mode: improve profile title and subtitle contrast */
 
+html:not(.dark) .homepage-full-bleed article h1 {
+  color: #1d2328;
+}
+
+html:not(.dark) .homepage-full-bleed article h2 {
+  color: #39434b;
+}
 /* Light mode: soft light halo */
 
 html:not(.dark) .homepage-full-bleed article h1,
@@ -220,38 +228,7 @@ html.dark .homepage-full-bleed article section.prose a {
 
 
 /* =========================================================
-   06. GLOBAL TEXT SHADOWS
-   Applies to every present and future page.
-   ========================================================= */
-
-/* Light mode: stronger, soft dark shadow */
-
-html:not(.dark) #main-content,
-html:not(.dark) #main-content * {
-  text-shadow:
-    0 2px 4px rgb(0 0 0 / 28%),
-    0 0 8px rgb(0 0 0 / 10%);
-}
-
-/* Dark mode: stronger, deeper dark shadow */
-
-html.dark #main-content,
-html.dark #main-content * {
-  text-shadow:
-    0 2px 4px rgb(0 0 0 / 90%),
-    0 0 10px rgb(0 0 0 / 55%);
-}
-
-/* Preserve the CV's original typography */
-
-#pirikli-cv,
-#pirikli-cv * {
-  text-shadow: none;
-}
-
-
-/* =========================================================
-   07. RESPONSIVE ADJUSTMENTS AND ACCESSIBILITY
+   06. RESPONSIVE ADJUSTMENTS AND ACCESSIBILITY
    ========================================================= */
 
 /* South Azerbaijani typography */
@@ -312,7 +289,7 @@ html.dark #main-content * {
 
 
 /* =========================================================
-   08. ABOUT PAGE
+   07. ABOUT PAGE
    ========================================================= */
 
 /* Profile introduction */
@@ -423,12 +400,12 @@ html.dark #main-content * {
 
 
 /* =========================================================
-   09. SOCIAL ICON INTERACTION AND SIZING
+   08. SOCIAL ICON INTERACTION AND SIZING
    Applies to CV and footer social icons.
    Prevents unwanted enlargement and zoom-like transitions.
    ========================================================= */
 
-/* Keep social icons at a consistent fixed size */
+/* CV and footer social icons */
 
 .contact-icon,
 .contact-icon:hover,
@@ -438,47 +415,23 @@ html.dark #main-content * {
 .contact a:focus .contact-icon,
 .contact a:active .contact-icon,
 footer .contact-icon,
-footer a:hover .contact-icon {
+footer a:hover .contact-icon,
+.contact-icon.medium-zoom-image,
+img[src*="/images/social/"] {
   width: 24px !important;
   height: 24px !important;
   transform: none !important;
   scale: none !important;
   transition: none !important;
+  cursor: pointer;
 }
-
 
 
 /* =========================================================
-   09. SOCIAL ICONS — PREVENT IMAGE ZOOM
-   Exclude social icons from zoom-related visual effects.
+   09. HOMEPAGE PORTRAIT INTERACTION
+   Prevents clicking and zooming on the profile portrait.
    ========================================================= */
 
-/* CV social icons */
-
-.contact-icon,
-.contact-icon.medium-zoom-image {
-  width: 24px !important;
-  height: 24px !important;
-  transform: none !important;
-  scale: none !important;
-  transition: none !important;
-  cursor: pointer;
-}
-
-/* Footer and other social icons */
-
-img[src*="/images/social/"] {
-  transform: none !important;
-  scale: none !important;
-  transition: none !important;
-  cursor: pointer;
-}
-
-
-/* ==========================================================
-Disable clicking and zooming on the homepage profile portrait
-
-=========================================================== */
 img[src*="profile_hu_"] {
   pointer-events: none !important;
   cursor: default !important;

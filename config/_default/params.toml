@@ -62,7 +62,7 @@ disableTextInHeader = false
 
 # Global homepage background
 defaultBackgroundImage = "images/homepage-hero.jpg"
-backgroundCanvas = true
+backgroundCanvas = false
 
 # Featured images
 hotlinkFeatureImage = false
@@ -98,7 +98,7 @@ fingerprintAlgorithm = "sha512"
   showMenu = true
   showCopyright = true
   showThemeAttribution = true
-  showAppearanceSwitcher = false
+  showAppearanceSwitcher = true
   showScrollToTop = true
 
 

@@ -1,5 +1,28 @@
-
 {{ define "main" }}
+
+  {{/* Homepage-specific background: use Blowfish's initialized image resource. */}}
+  {{ $.Store.Set "suppressBackgroundCanvas" true }}
+
+  {{ $default := site.Store.Get "defaultBackgroundImage" }}
+  {{ $canvasURL := $default.url }}
+
+  {{ if not $canvasURL }}
+    {{ with $default.obj }}
+      {{ $canvasURL = .RelPermalink }}
+    {{ end }}
+  {{ end }}
+
+  {{ with $canvasURL }}
+    <div id="background-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 -z-20">
+      <img
+        src="{{ . }}"
+        role="presentation"
+        loading="eager"
+        decoding="async"
+        class="nozoom h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-neutral/75 dark:bg-neutral-800/60"></div>
+    </div>
+  {{ end }}
 
   <div class="homepage-full-bleed">
     {{ if .Site.Params.homepage.layoutSwitcher | default false }}

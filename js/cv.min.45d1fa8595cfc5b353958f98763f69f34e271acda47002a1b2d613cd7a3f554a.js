@@ -1,0 +1,1 @@
+(function(){"use strict";function e(){var e,t=document.getElementById("pirikli-cv");if(!t)return;e=t.querySelector("#pirikli-cv-print"),e&&e.addEventListener("click",function(){window.print()})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e,{once:!0}):e()})()

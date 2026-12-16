@@ -1,6 +1,9 @@
 /* =========================================================
    PIRIKLI CV
-   Original visual identity, integrated with Blowfish.
+   Refined document design, integrated with Blowfish.
+
+   The CV uses its own subtle reading surface while allowing
+   the surrounding Blowfish page background to remain visible.
 
    All CV styles are scoped to #pirikli-cv.
    Shared contact-icon styles also support footer icons.
@@ -8,7 +11,7 @@
    CONTENTS
    01. Base variables and text direction
    02. Theme support
-   03. Reset, typography and links
+   03. Typography and links
    04. CV sheet
    05. Hero
    06. Action buttons
@@ -38,18 +41,23 @@
    ========================================================= */
 
 #pirikli-cv {
-  --cv-ink: #1d2328;
-  --cv-mid: #4a525a;
-  --cv-soft: #7b838b;
-  --cv-navy: #1f3a4d;
-  --cv-gold: #a9743a;
-  --cv-rule: #e4ddd1;
-  --cv-chip: #f1ebe0;
-  --cv-card: transparent;
+  /* Light theme palette. */
+
+  --cv-ink: #1d2730;
+  --cv-mid: #4c5964;
+  --cv-soft: #626f79;
+  --cv-navy: #24465d;
+  --cv-gold: #895c2c;
+
+  --cv-rule: #dce2e6;
+  --cv-chip: #f0f3f5;
+  --cv-surface: #ffffff;
+  --cv-surface-soft: #f7f8f9;
+  --cv-card: #ffffff;
 
   --cv-shadow:
-    0 1px 2px rgba(31, 58, 77, .06),
-    0 8px 28px rgba(31, 58, 77, .07);
+    0 1px 3px rgba(24, 39, 52, .05),
+    0 12px 36px rgba(24, 39, 52, .08);
 
   --cv-serif:
     Georgia,
@@ -78,12 +86,16 @@
   direction: ltr;
   text-align: left;
   background: transparent;
+
+  /* Prevent inherited theme effects from reducing readability. */
+  text-shadow: none;
 }
 
 #pirikli-cv *,
 #pirikli-cv *::before,
 #pirikli-cv *::after {
   box-sizing: border-box;
+  text-shadow: none;
 }
 
 /* Azerbaijani CV: RTL. */
@@ -96,54 +108,44 @@
 
 /* =========================================================
    02. THEME SUPPORT
+   Follow Blowfish's active theme, not OS preferences.
    ========================================================= */
 
 /* Website dark theme. */
 
 html.dark #pirikli-cv,
 #pirikli-cv[data-theme="dark"] {
-  --cv-ink: #ece8e0;
-  --cv-mid: #b9bfc5;
-  --cv-soft: #8a939b;
-  --cv-navy: #9fbdd2;
-  --cv-gold: #d3a266;
-  --cv-rule: #2b343b;
-  --cv-chip: #232c33;
+  --cv-ink: #edf0f2;
+  --cv-mid: #c2cbd2;
+  --cv-soft: #a4afb8;
+  --cv-navy: #a9c7dc;
+  --cv-gold: #e0b477;
+
+  --cv-rule: #394650;
+  --cv-chip: #28333c;
+  --cv-surface: #1c252c;
+  --cv-surface-soft: #222d35;
+  --cv-card: #1c252c;
 
   --cv-shadow:
-    0 1px 2px rgba(0, 0, 0, .4),
-    0 8px 28px rgba(0, 0, 0, .35);
-}
-
-/* System dark preference when no explicit theme is selected. */
-
-@media (prefers-color-scheme: dark) {
-  html:not(.light):not(.dark)
-  #pirikli-cv:not([data-theme="light"]) {
-    --cv-ink: #ece8e0;
-    --cv-mid: #b9bfc5;
-    --cv-soft: #8a939b;
-    --cv-navy: #9fbdd2;
-    --cv-gold: #d3a266;
-    --cv-rule: #2b343b;
-    --cv-chip: #232c33;
-
-    --cv-shadow:
-      0 1px 2px rgba(0, 0, 0, .4),
-      0 8px 28px rgba(0, 0, 0, .35);
-  }
+    0 1px 3px rgba(0, 0, 0, .20),
+    0 12px 36px rgba(0, 0, 0, .24);
 }
 
 /* Explicit light theme. */
 
 #pirikli-cv[data-theme="light"] {
-  --cv-ink: #1d2328;
-  --cv-mid: #4a525a;
-  --cv-soft: #7b838b;
-  --cv-navy: #1f3a4d;
-  --cv-gold: #a9743a;
-  --cv-rule: #e4ddd1;
-  --cv-chip: #f1ebe0;
+  --cv-ink: #1d2730;
+  --cv-mid: #4c5964;
+  --cv-soft: #626f79;
+  --cv-navy: #24465d;
+  --cv-gold: #895c2c;
+
+  --cv-rule: #dce2e6;
+  --cv-chip: #f0f3f5;
+  --cv-surface: #ffffff;
+  --cv-surface-soft: #f7f8f9;
+  --cv-card: #ffffff;
 }
 
 
@@ -154,7 +156,9 @@ html.dark #pirikli-cv,
 #pirikli-cv a {
   color: var(--cv-navy);
   text-decoration-color: var(--cv-gold);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 
 #pirikli-cv a:hover {
@@ -171,9 +175,15 @@ html.dark #pirikli-cv,
   margin: 0 0 8px;
 }
 
+#pirikli-cv strong,
+#pirikli-cv b {
+  color: var(--cv-ink);
+}
+
 
 /* =========================================================
    04. CV SHEET
+   One consistent reading surface for the entire document.
    ========================================================= */
 
 #pirikli-cv .sheet {
@@ -181,27 +191,27 @@ html.dark #pirikli-cv,
   max-width: 880px;
   margin-inline: auto;
 
-  background: transparent;
-  border-radius: 0;
-  box-shadow: none;
-  overflow: visible;
+  color: var(--cv-ink);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-rule);
+  border-radius: 14px;
+  box-shadow: var(--cv-shadow);
+
+  overflow: hidden;
 }
 
 
 /* =========================================================
    05. HERO
+   No separate gradient or competing background.
    ========================================================= */
 
 #pirikli-cv .hero {
   padding: 44px 48px 30px;
-  border-top: 6px solid var(--cv-navy);
 
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--cv-chip) 55%, transparent),
-      transparent 70%
-    );
+  background: transparent;
+  border-top: 5px solid var(--cv-navy);
 }
 
 
@@ -223,13 +233,14 @@ html.dark #pirikli-cv,
   align-items: center;
   justify-content: center;
 
+  min-height: 34px;
   padding: 9px 14px;
 
   font: 600 13px / 1 var(--cv-sans);
   color: var(--cv-navy);
   text-decoration: none;
 
-  background: transparent;
+  background: var(--cv-surface-soft);
   border: 1px solid var(--cv-rule);
   border-radius: 999px;
 
@@ -242,8 +253,14 @@ html.dark #pirikli-cv,
 }
 
 #pirikli-cv .btn:hover {
-  border-color: var(--cv-gold);
   color: var(--cv-gold);
+  background: var(--cv-chip);
+  border-color: var(--cv-gold);
+}
+
+#pirikli-cv .btn:focus-visible {
+  outline: 2px solid var(--cv-gold);
+  outline-offset: 3px;
 }
 
 
@@ -257,7 +274,7 @@ html.dark #pirikli-cv,
   margin: 0;
 
   color: var(--cv-navy);
-  font: 700 clamp(34px, 6vw, 52px) / 1.1 var(--cv-serif);
+  font: 700 clamp(34px, 6vw, 52px) / 1.12 var(--cv-serif);
   letter-spacing: .01em;
 }
 
@@ -291,7 +308,8 @@ html.dark #pirikli-cv,
   border: 1px solid var(--cv-rule);
   border-radius: 999px;
 
-  font-size: 13.5px;
+  font-size: 13px;
+  line-height: 1.5;
   font-weight: 600;
 }
 
@@ -302,13 +320,13 @@ html.dark #pirikli-cv,
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px 40px;
+  gap: 12px 32px;
 
   margin: 22px 0 0;
   padding: 0;
 
   color: var(--cv-mid);
-  font-size: 14.5px;
+  font-size: 14px;
   list-style: none;
 }
 
@@ -346,11 +364,25 @@ html.dark #pirikli-cv,
   padding-bottom: 10px;
 
   color: var(--cv-navy);
-  border-bottom: 2px solid var(--cv-gold);
+  border-bottom: 1px solid var(--cv-rule);
+  position: relative;
 
-  font: 700 13px / 1 var(--cv-sans);
-  letter-spacing: .22em;
+  font: 700 13px / 1.4 var(--cv-sans);
+  letter-spacing: .16em;
   text-transform: uppercase;
+}
+
+#pirikli-cv h2::after {
+  content: "";
+
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1px;
+
+  width: 48px;
+  height: 2px;
+
+  background: var(--cv-gold);
 }
 
 
@@ -360,7 +392,7 @@ html.dark #pirikli-cv,
 
 #pirikli-cv .summary {
   color: var(--cv-ink);
-  font: 400 18px / 1.7 var(--cv-serif);
+  font: 400 17px / 1.75 var(--cv-serif);
 }
 
 
@@ -382,10 +414,10 @@ html.dark #pirikli-cv,
 #pirikli-cv .langs li {
   padding: 11px 14px;
 
-  background: transparent;
+  background: var(--cv-surface-soft);
   border: 1px solid var(--cv-rule);
-  border-inline-start: 4px solid var(--cv-gold);
-  border-radius: 8px;
+  border-inline-start: 3px solid var(--cv-gold);
+  border-radius: 7px;
 }
 
 #pirikli-cv .langs b {
@@ -400,7 +432,7 @@ html.dark #pirikli-cv,
 
   color: var(--cv-mid);
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 
@@ -451,7 +483,7 @@ html.dark #pirikli-cv,
 
 #pirikli-cv .job {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 168px minmax(0, 1fr);
   gap: 4px 28px;
 
   position: relative;
@@ -472,6 +504,7 @@ html.dark #pirikli-cv,
 
 #pirikli-cv .job .body {
   position: relative;
+  min-width: 0;
 
   padding-inline-start: 24px;
   border-inline-start: 2px solid var(--cv-rule);
@@ -498,14 +531,14 @@ html.dark #pirikli-cv,
   margin: 0;
 
   color: var(--cv-ink);
-  font: 700 17px / 1.35 var(--cv-sans);
+  font: 700 17px / 1.4 var(--cv-sans);
 }
 
 #pirikli-cv .job .org {
   margin: 1px 0 8px;
 
   color: var(--cv-soft);
-  font-size: 14.5px;
+  font-size: 14px;
   font-style: italic;
 }
 
@@ -520,7 +553,7 @@ html.dark #pirikli-cv,
 
 #pirikli-cv .edu {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 168px minmax(0, 1fr);
   gap: 2px 28px;
 
   margin: 0 0 14px;
@@ -541,7 +574,7 @@ html.dark #pirikli-cv,
 
 #pirikli-cv .edu .org {
   color: var(--cv-soft);
-  font-size: 14.5px;
+  font-size: 14px;
   font-style: italic;
 }
 
@@ -567,12 +600,12 @@ html.dark #pirikli-cv,
   height: 156px;
 
   object-fit: cover;
-  border: 4px solid transparent;
+  border: 4px solid var(--cv-surface);
   border-radius: 50%;
 
   box-shadow:
     0 0 0 2px var(--cv-gold),
-    0 6px 20px rgba(31, 58, 77, .18);
+    0 5px 18px rgba(31, 58, 77, .16);
 }
 
 
@@ -592,8 +625,6 @@ html.dark #pirikli-cv,
 /* =========================================================
    16. SOCIAL ICON STYLING
    Applies to CV contact icons and matching footer icons.
-   Icons remain at their original size on hover and after
-   clicking or returning to the page.
    ========================================================= */
 
 .contact {
@@ -622,7 +653,23 @@ html.dark #pirikli-cv,
   justify-content: center;
 }
 
-/* No hover scaling: icon dimensions remain consistent. */
+/* Prevent enlargement and unwanted transitions. */
+
+.contact-icon,
+.contact-icon:hover,
+.contact-icon:focus,
+.contact-icon:active,
+.contact a:hover .contact-icon,
+.contact a:focus .contact-icon,
+.contact a:active .contact-icon,
+footer .contact-icon,
+footer a:hover .contact-icon {
+  width: 24px !important;
+  height: 24px !important;
+  transform: none !important;
+  scale: none !important;
+  transition: none !important;
+}
 
 
 /* =========================================================
@@ -631,7 +678,11 @@ html.dark #pirikli-cv,
 
 @media (max-width: 680px) {
 
-  /* Hero spacing. */
+  /* Document surface and hero spacing. */
+
+  #pirikli-cv .sheet {
+    border-radius: 10px;
+  }
 
   #pirikli-cv .hero {
     padding: 34px 22px 24px;
@@ -647,7 +698,7 @@ html.dark #pirikli-cv,
 
   #pirikli-cv .job,
   #pirikli-cv .edu {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
@@ -681,6 +732,14 @@ html.dark #pirikli-cv,
     width: 132px;
     height: 132px;
   }
+
+  #pirikli-cv .summary {
+    font-size: 16.5px;
+  }
+
+  #pirikli-cv .contact {
+    gap: 12px 24px;
+  }
 }
 
 
@@ -698,17 +757,18 @@ html.dark #pirikli-cv,
   #pirikli-cv {
     max-width: none;
 
-    color: #1d2328;
+    color: #1d2730;
     font-size: 10.5pt;
     line-height: 1.5;
-
-    /* Preserve the language-specific direction. */
   }
 
   #pirikli-cv .sheet {
     max-width: none;
 
+    color: #1d2730;
     background: #fff;
+
+    border: 0;
     border-radius: 0;
     box-shadow: none;
   }
@@ -724,6 +784,7 @@ html.dark #pirikli-cv,
   #pirikli-cv .hero {
     padding: 0 0 12px;
     background: none;
+    border-top: 0;
   }
 
   #pirikli-cv .cv-main {
@@ -750,32 +811,8 @@ html.dark #pirikli-cv,
     text-decoration: none;
   }
 
-  /* Hide nonessential print elements. */
-
   #pirikli-cv .photo,
   #pirikli-cv .cv-footer {
     display: none;
   }
-}
-
-
-/* =========================================================
-   FIX: PREVENT SOCIAL ICON ENLARGEMENT
-   Applies to CV and footer social icons.
-   ========================================================= */
-
-.contact-icon,
-.contact-icon:hover,
-.contact-icon:focus,
-.contact-icon:active,
-.contact a:hover .contact-icon,
-.contact a:focus .contact-icon,
-.contact a:active .contact-icon,
-footer .contact-icon,
-footer a:hover .contact-icon {
-  width: 24px !important;
-  height: 24px !important;
-  transform: none !important;
-  scale: none !important;
-  transition: none !important;
 }

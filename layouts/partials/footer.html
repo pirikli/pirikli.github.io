@@ -1,0 +1,169 @@
+
+{{/* ------------------------------------------------------------
+   02. SOCIAL AND CONTACT LINKS
+
+   Icon directory: /static/images/social/
+
+   Purpose:
+   Provide visitors with direct ways to connect with Pirikli.
+
+   Links:
+   WhatsApp | Telegram | LinkedIn | Email | Substack
+
+   Design:
+   - Clear section heading
+   - Centred icon arrangement
+   - Explicit spacing and visual separators
+   - Responsive icon sizing
+   - Accessible link descriptions
+   ------------------------------------------------------------ */}}
+
+<nav
+  aria-label="Contact and social media links"
+  class="flex flex-col items-center justify-center py-6"
+>
+  {{/* Section heading */}}
+  <p
+    class="mb-5 text-sm font-medium tracking-wide text-neutral-500 dark:text-neutral-400"
+  >
+    Connect with Pirikli
+  </p>
+
+  {{/* Contact and social links */}}
+  <ul class="flex list-none items-center justify-center">
+
+    {{/* WhatsApp */}}
+    <li style="margin-right: 28px;">
+      <a
+        href="https://wa.me/989145906951"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Pirikli on WhatsApp"
+        title="WhatsApp"
+        style="display: inline-flex; align-items: center;"
+      >
+        <img
+          src="{{ "images/social/whatsapp.png" | relURL }}"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+          class="nozoom"
+          style="width: 32px; height: 32px; object-fit: contain;"
+        >
+      </a>
+    </li>
+
+    <li
+      style="margin-right: 28px; color: #999;"
+      aria-hidden="true"
+    >|</li>
+
+    {{/* Telegram */}}
+    <li style="margin-right: 28px;">
+      <a
+        href="https://t.me/pirikli"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Pirikli on Telegram"
+        title="Telegram"
+        style="display: inline-flex; align-items: center;"
+      >
+        <img
+          src="{{ "images/social/telegram.png" | relURL }}"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+          class="nozoom"
+          style="width: 32px; height: 32px; object-fit: contain;"
+        >
+      </a>
+    </li>
+
+    <li
+      style="margin-right: 28px; color: #999;"
+      aria-hidden="true"
+    >|</li>
+
+    {{/* LinkedIn */}}
+    <li style="margin-right: 28px;">
+      <a
+        href="https://linkedin.com/in/pirikli"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit Pirikli on LinkedIn"
+        title="LinkedIn"
+        style="display: inline-flex; align-items: center;"
+      >
+        <img
+          src="{{ "images/social/linkedin.png" | relURL }}"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+          class="nozoom"
+          style="width: 32px; height: 32px; object-fit: contain;"
+        >
+      </a>
+    </li>
+
+    <li
+      style="margin-right: 28px; color: #999;"
+      aria-hidden="true"
+    >|</li>
+
+    {{/* Email */}}
+    <li style="margin-right: 28px;">
+      <a
+        href="mailto:pirikliartan@gmail.com"
+        aria-label="Send an email to Pirikli"
+        title="Email"
+        style="display: inline-flex; align-items: center;"
+      >
+        <img
+          src="{{ "images/social/email.png" | relURL }}"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+          class="nozoom"
+          style="width: 32px; height: 32px; object-fit: contain;"
+        >
+      </a>
+    </li>
+
+    <li
+      style="margin-right: 28px; color: #999;"
+      aria-hidden="true"
+    >|</li>
+
+    {{/* Substack */}}
+    <li>
+      <a
+        href="https://pirikli.substack.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Read Pirikli on Substack"
+        title="Substack"
+        style="display: inline-flex; align-items: center;"
+      >
+        <img
+          src="{{ "images/social/substack.png" | relURL }}"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+          class="nozoom"
+          style="width: 32px; height: 32px; object-fit: contain;"
+        >
+      </a>
+    </li>
+
+  </ul>
+</nav>

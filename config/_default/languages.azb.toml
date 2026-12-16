@@ -1,0 +1,37 @@
+﻿
+# ----------------------------------------
+# SOUTH AZERBAIJANI — PIRIKLI
+# ----------------------------------------
+
+disabled = false
+locale = "azb"
+contentDir = "content/azb"
+label = "South Azerbaijani"
+weight = 2
+title = "Pirikli"
+
+# ----------------------------------------
+# Language and interface settings
+# ----------------------------------------
+
+[params]
+  displayName = "AZB"
+  isoCode = "azb-Arab"
+  rtl = true
+  dateFormat = "2 January 2006"
+
+# ----------------------------------------
+# Site description
+# ----------------------------------------
+
+  description = "پیریکلی — یازی، شعر، اؤیکو و ادبی دوشونجه‌لر"
+
+# ----------------------------------------
+# Author information
+# ----------------------------------------
+
+[params.author]
+  name = "پیریکلی"
+  headline = "سؤز سۆزگَجیندن سۆزورم دۆنیانی"
+  image = "images/profile.jpg"
+  imageQuality = 96

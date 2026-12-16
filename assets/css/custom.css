@@ -1,0 +1,485 @@
+
+/* =========================================================
+   PIRIKLI — CUSTOM STYLES
+   Theme: Blowfish v3.11.0
+
+   CONTENTS
+   01. Homepage layout
+   02. South Azerbaijani header and navigation
+   03. Homepage editorial introduction
+   04. Homepage theme-specific colors
+   05. Homepage typography and text shadows
+   06. Global content typography and text shadows
+   07. Responsive adjustments and accessibility
+   08. About page
+   09. Social icon interaction and sizing
+   ========================================================= */
+
+
+/* =========================================================
+   01. HOMEPAGE LAYOUT
+   ========================================================= */
+
+.homepage-full-bleed {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.homepage-full-bleed > article,
+.homepage-full-bleed > article > div > div.mx-auto {
+  width: 100%;
+  max-width: none;
+}
+
+.homepage-full-bleed .rounded-2xl {
+  border-radius: 0;
+}
+
+#main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================================================
+   02. SOUTH AZERBAIJANI HEADER AND NAVIGATION
+   ========================================================= */
+
+/* Header alignment */
+
+html[lang="azb-Arab"] .main-menu > .flex.items-center.ms-auto {
+  margin-inline-start: 0;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Dropdown alignment and direction */
+
+html[lang="azb-Arab"] .nested-menu .menuhide {
+  right: 0;
+  left: auto;
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="azb-Arab"] .nested-menu .menuhide a {
+  direction: rtl;
+  text-align: right;
+}
+
+
+/* =========================================================
+   03. HOMEPAGE EDITORIAL INTRODUCTION
+   ========================================================= */
+
+/* Main introduction container */
+
+.homepage-full-bleed article section.prose {
+  width: min(100%, 660px);
+  margin: 2rem auto 0;
+  padding: 0 1rem 2rem;
+  text-align: center;
+}
+
+/* Editorial heading */
+
+.homepage-full-bleed article section.prose > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+/* Introductory paragraph */
+
+.homepage-full-bleed article section.prose > p {
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
+  font-size: 1rem;
+  line-height: 1.9;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+/* Three editorial navigation links */
+
+.homepage-full-bleed article section.prose > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.homepage-full-bleed article section.prose > ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.homepage-full-bleed article section.prose > ul > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 3%);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+/* Navigation hover effect */
+
+.homepage-full-bleed article section.prose > ul > li > a:hover {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(148 163 184 / 45%);
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   04. HOMEPAGE THEME-SPECIFIC COLORS
+   ========================================================= */
+
+/* Light mode */
+
+html:not(.dark) .homepage-full-bleed article section.prose > h2 {
+  color: #1d2328;
+}
+
+html:not(.dark) .homepage-full-bleed article section.prose > p {
+  color: #39434b;
+}
+
+html:not(.dark) .homepage-full-bleed article section.prose > ul > li > a {
+  color: #26343d;
+  background: rgb(255 255 255 / 48%);
+  border-color: rgb(31 58 77 / 24%);
+}
+
+html:not(.dark) .homepage-full-bleed article section.prose > ul > li > a:hover {
+  background: rgb(255 255 255 / 75%);
+  border-color: rgb(31 58 77 / 45%);
+}
+
+/* Dark mode */
+
+html.dark .homepage-full-bleed article section.prose > h2 {
+  color: rgb(241 245 249);
+}
+
+html.dark .homepage-full-bleed article section.prose > p {
+  color: rgb(203 213 225);
+}
+
+html.dark .homepage-full-bleed article section.prose > ul > li > a {
+  color: rgb(226 232 240);
+}
+
+
+/* =========================================================
+   05. HOMEPAGE TYPOGRAPHY AND TEXT SHADOWS
+   ========================================================= */
+
+/* Light mode: soft light halo */
+
+html:not(.dark) .homepage-full-bleed article h1,
+html:not(.dark) .homepage-full-bleed article h2,
+html:not(.dark) .homepage-full-bleed article h3,
+html:not(.dark) .homepage-full-bleed article p,
+html:not(.dark) .homepage-full-bleed article section.prose a {
+  text-shadow:
+    0 1px 2px rgb(255 255 255 / 85%),
+    0 0 8px rgb(255 255 255 / 45%);
+}
+
+/* Dark mode: soft dark shadow */
+
+html.dark .homepage-full-bleed article h1,
+html.dark .homepage-full-bleed article h2,
+html.dark .homepage-full-bleed article h3,
+html.dark .homepage-full-bleed article p,
+html.dark .homepage-full-bleed article section.prose a {
+  text-shadow:
+    0 2px 3px rgb(0 0 0 / 85%),
+    0 0 9px rgb(0 0 0 / 55%);
+}
+
+
+/* =========================================================
+   06. GLOBAL TEXT SHADOWS
+   Applies to every present and future page.
+   ========================================================= */
+
+/* Light mode: stronger, soft dark shadow */
+
+html:not(.dark) #main-content,
+html:not(.dark) #main-content * {
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 28%),
+    0 0 8px rgb(0 0 0 / 10%);
+}
+
+/* Dark mode: stronger, deeper dark shadow */
+
+html.dark #main-content,
+html.dark #main-content * {
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 90%),
+    0 0 10px rgb(0 0 0 / 55%);
+}
+
+/* Preserve the CV's original typography */
+
+#pirikli-cv,
+#pirikli-cv * {
+  text-shadow: none;
+}
+
+
+/* =========================================================
+   07. RESPONSIVE ADJUSTMENTS AND ACCESSIBILITY
+   ========================================================= */
+
+/* South Azerbaijani typography */
+
+[dir="rtl"] .homepage-full-bleed article section.prose {
+  font-family: inherit;
+}
+
+[dir="rtl"] .homepage-full-bleed article section.prose > h2 {
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+
+[dir="rtl"] .homepage-full-bleed article section.prose > p {
+  line-height: 2;
+}
+
+[dir="rtl"] .homepage-full-bleed article section.prose > ul {
+  direction: rtl;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  .homepage-full-bleed article section.prose {
+    margin-top: 1.5rem;
+    padding: 0 0.25rem 1.5rem;
+  }
+
+  .homepage-full-bleed article section.prose > h2 {
+    font-size: 1.3rem;
+  }
+
+  .homepage-full-bleed article section.prose > p {
+    margin-bottom: 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.8;
+  }
+
+  .homepage-full-bleed article section.prose > ul {
+    gap: 0.5rem;
+  }
+
+  .homepage-full-bleed article section.prose > ul > li > a {
+    min-height: 48px;
+    padding: 0.65rem 0.25rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-full-bleed article section.prose > ul > li > a {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   08. ABOUT PAGE
+   ========================================================= */
+
+/* Profile introduction */
+
+.profile-header {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin: 0 auto 0.5rem;
+}
+
+/* Reduce spacing before the following paragraph */
+
+.profile-header + p {
+  margin-block-start: 0;
+}
+
+.profile-header .profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 0.9rem;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 18%);
+}
+
+.profile-header p {
+  margin: 0;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+/* South Azerbaijani profile alignment */
+
+.profile-header[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.profile-header[dir="rtl"] p {
+  text-align: right;
+}
+
+/* Sieve illustration and caption */
+
+.about-sieve-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.5rem 0;
+  line-height: 1.8;
+}
+
+.about-sieve-caption img {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: auto;
+}
+
+/* South Azerbaijani sieve alignment */
+
+.about-sieve-caption[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Closing pointer */
+
+.about-contact-pointer {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0 0;
+  direction: ltr;
+}
+
+.about-contact-pointer img {
+  display: block;
+  width: 55px;
+  height: auto;
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+  .profile-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .profile-header .profile-photo {
+    width: min(100%, 280px);
+    margin-inline: auto;
+  }
+
+  .profile-header p {
+    text-align: start;
+  }
+
+  /* Preserve RTL alignment on mobile */
+
+  .profile-header[dir="rtl"] p {
+    text-align: right;
+  }
+}
+
+
+/* =========================================================
+   09. SOCIAL ICON INTERACTION AND SIZING
+   Applies to CV and footer social icons.
+   Prevents unwanted enlargement and zoom-like transitions.
+   ========================================================= */
+
+/* Keep social icons at a consistent fixed size */
+
+.contact-icon,
+.contact-icon:hover,
+.contact-icon:focus,
+.contact-icon:active,
+.contact a:hover .contact-icon,
+.contact a:focus .contact-icon,
+.contact a:active .contact-icon,
+footer .contact-icon,
+footer a:hover .contact-icon {
+  width: 24px !important;
+  height: 24px !important;
+  transform: none !important;
+  scale: none !important;
+  transition: none !important;
+}
+
+
+
+/* =========================================================
+   09. SOCIAL ICONS — PREVENT IMAGE ZOOM
+   Exclude social icons from zoom-related visual effects.
+   ========================================================= */
+
+/* CV social icons */
+
+.contact-icon,
+.contact-icon.medium-zoom-image {
+  width: 24px !important;
+  height: 24px !important;
+  transform: none !important;
+  scale: none !important;
+  transition: none !important;
+  cursor: pointer;
+}
+
+/* Footer and other social icons */
+
+img[src*="/images/social/"] {
+  transform: none !important;
+  scale: none !important;
+  transition: none !important;
+  cursor: pointer;
+}
+
+
+/* ==========================================================
+Disable clicking and zooming on the homepage profile portrait
+
+=========================================================== */
+img[src*="profile_hu_"] {
+  pointer-events: none !important;
+  cursor: default !important;
+}

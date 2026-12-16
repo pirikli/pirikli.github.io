@@ -1,26 +1,41 @@
+
 # -- Markup --
-# These settings are required for the theme to function.
+# Markdown rendering and syntax highlighting.
+# These settings are required for the Blowfish theme.
 
 [goldmark]
+
+  # Markdown parser
   [goldmark.parser]
     wrapStandAloneImageWithinParagraph = false
 
     [goldmark.parser.attribute]
       block = true
 
+  # HTML rendering
+  # Allows raw HTML, CSS and scripts embedded in Markdown pages.
   [goldmark.renderer]
     unsafe = true
 
+  # Mathematical notation
   [goldmark.extensions]
     [goldmark.extensions.passthrough]
       enable = true
-      [goldmark.extensions.passthrough.delimiters]
-        block = [['\[', '\]'], ['$$', '$$']]
-        inline = [['\(', '\)']]
 
+      [goldmark.extensions.passthrough.delimiters]
+        block = [
+          ['\[', '\]'],
+          ['$$', '$$']
+        ]
+        inline = [
+          ['\(', '\)']
+        ]
+
+# Syntax highlighting
 [highlight]
   noClasses = false
 
+# Table of contents
 [tableOfContents]
   startLevel = 2
   endLevel = 4

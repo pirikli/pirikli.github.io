@@ -1,0 +1,173 @@
+
+{{/* ============================================================
+   PIRIKLI — HOMEPAGE HERO
+   Theme: Blowfish v3.11.0
+
+   PURPOSE
+   Main homepage profile and introduction.
+
+   CONTENTS
+   01. Configuration and variables
+   02. Hero structure
+   03. Author portrait
+   04. Author name and headline
+   05. Social links
+   06. Homepage introduction
+   ============================================================ */}}
+
+{{/* 01. CONFIGURATION AND VARIABLES */}}
+
+{{ $disableImageOptimization := .Site.Params.disableImageOptimization | default false }}
+{{ $disableHeroImageFilter := .Site.Params.homepage.disableHeroImageFilter | default false }}
+
+{{/* 02. HERO STRUCTURE */}}
+
+<article class="max-w-full prose dark:prose-invert flex flex-1 min-h-0 flex-col">
+
+  <div class="relative flex flex-1 min-h-0 flex-col">
+
+    <div class="mx-auto max-w-7xl p-0 flex flex-1 min-h-0 flex-col">
+
+      <div class="relative shadow-xl sm:overflow-hidden rounded-2xl flex flex-1 min-h-0 flex-col">
+
+        <div class="relative flex flex-1 min-h-0 flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-24 lg:py-32 lg:px-8 text-center">
+
+          {{/* 03. AUTHOR PORTRAIT */}}
+
+          {{ with .Site.Params.Author.image }}
+
+            {{ $authorImage := "" }}
+
+            {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
+              {{ $authorImage = resources.GetRemote . }}
+            {{ else }}
+              {{ $authorImage = resources.Get . }}
+            {{ end }}
+
+            {{ with $authorImage }}
+
+              {{ $final := . }}
+              {{ $squareImage := . }}
+
+              {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
+
+                {{ $final = .Fill (print "288x288 Center q" ($.Site.Params.Author.imagequality | default "96")) }}
+
+                {{ $shortSide := int (math.Min .Width .Height) }}
+                {{ $squareImage = .Crop (printf "%dx%d Center" $shortSide $shortSide) }}
+
+              {{ end }}
+
+              <img
+                class="mb-2 h-36 w-36 rounded-full"
+                style="display:block; margin:0 auto 8px;"
+                width="144"
+                height="144"
+                alt="{{ $.Site.Params.Author.name | default `Author` }}"
+                loading="eager"
+                fetchpriority="high"
+                src="{{ $final.RelPermalink }}"
+                data-zoom-src="{{ $squareImage.RelPermalink }}">
+
+            {{ end }}
+
+          {{ end }}
+
+          {{/* 04. AUTHOR NAME AND HEADLINE */}}
+
+          {{ if not $disableHeroImageFilter }}
+
+            <h1
+              class="mb-2 text-4xl font-extrabold text-neutral-200"
+              style="width:100%; text-align:center;">
+              {{ .Site.Params.Author.name | default .Site.Title }}
+            </h1>
+
+            {{ with .Site.Params.Author.headline }}
+              <h2
+                class="mt-0 mb-0 text-xl text-neutral-300"
+                style="width:100%; text-align:center;">
+                {{ . | markdownify }}
+              </h2>
+            {{ end }}
+
+          {{ else }}
+
+            <h1
+              class="mb-2 text-4xl font-extrabold text-neutral-800 dark:text-neutral-200"
+              style="width:100%; text-align:center;">
+              {{ .Site.Params.Author.name | default .Site.Title }}
+            </h1>
+
+            {{ with .Site.Params.Author.headline }}
+              <h2
+                class="mt-0 mb-0 text-xl text-neutral-800 dark:text-neutral-300"
+                style="width:100%; text-align:center;">
+                {{ . | markdownify }}
+              </h2>
+            {{ end }}
+
+          {{ end }}
+
+          {{/* 05. SOCIAL LINKS */}}
+
+          {{ with .Site.Params.Author.links }}
+
+            <div class="mt-2 mb-8 text-2xl">
+
+              <div class="flex flex-wrap justify-center">
+
+                {{ range $links := . }}
+                  {{ range $name, $url := $links }}
+
+                    {{ $isEmail := eq $name "email" }}
+
+                    <a
+                      class="px-1 hover:text-primary-400
+                      {{ cond $disableHeroImageFilter `text-primary-300` `text-primary-800 dark:text-primary-200` }}
+                      {{ cond $isEmail `email-link` `` }}"
+                      href="{{ cond $isEmail "#" ($url | safeURL) }}"
+                      {{ if $isEmail }}
+                        data-email="{{ $url | base64Encode }}"
+                        data-subject="Contact"
+                      {{ end }}
+                      target="_blank"
+                      aria-label="{{ $name | title }}"
+                      title="{{ $name | title }}"
+                      rel="me noopener noreferrer">
+
+                      {{ partial "icon.html" $name }}
+
+                    </a>
+
+                  {{ end }}
+                {{ end }}
+
+              </div>
+
+            </div>
+
+          {{ end }}
+
+          {{/* 06. HOMEPAGE INTRODUCTION */}}
+
+          {{ if not $disableHeroImageFilter }}
+
+            <section class="prose prose-invert w-full">
+              {{ .Content }}
+            </section>
+
+          {{ else }}
+
+            <section class="prose dark:prose-invert w-full">
+              {{ .Content }}
+            </section>
+
+          {{ end }}
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</article>

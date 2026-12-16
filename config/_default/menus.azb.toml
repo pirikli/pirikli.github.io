@@ -1,0 +1,19 @@
+﻿[[main]]
+  name = "یازی"
+  pageRef = "/یازی‌لار"
+  weight = 10
+
+[[main]]
+  name = "گونده لیک"
+  pageRef = "/گونده‌لیک"
+  weight = 20
+
+[[main]]
+  name = "کیمم"
+  pageRef = "/about-azb"
+  weight = 30
+
+[[main]]
+  name = "اؤزگئچمیش"
+  pageRef = "/cv-azb"
+  weight = 40

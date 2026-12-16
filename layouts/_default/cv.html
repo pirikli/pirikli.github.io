@@ -1,0 +1,23 @@
+{{ define "main" }}
+
+  {{ $cvCSS := resources.Get "css/cv.css" | minify | fingerprint }}
+  <link
+    rel="stylesheet"
+    href="{{ $cvCSS.RelPermalink }}"
+    integrity="{{ $cvCSS.Data.Integrity }}"
+    crossorigin="anonymous"
+  >
+
+  <div class="pirikli-cv-page">
+    {{ .Content }}
+  </div>
+
+  {{ $cvJS := resources.Get "js/cv.js" | minify | fingerprint }}
+  <script
+    src="{{ $cvJS.RelPermalink }}"
+    integrity="{{ $cvJS.Data.Integrity }}"
+    crossorigin="anonymous"
+    defer
+  ></script>
+
+{{ end }}

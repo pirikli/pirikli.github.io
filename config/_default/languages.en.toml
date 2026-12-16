@@ -1,10 +1,11 @@
-
+﻿
 # ----------------------------------------
 # English language configuration
 # ----------------------------------------
 
 disabled = false
 locale = "en"
+contentDir = "content/en"
 label = "English"
 weight = 1
 title = "Pirikli"
@@ -22,7 +23,7 @@ title = "Pirikli"
   # logo = "img/logo.png"
   # secondaryLogo = "img/secondary-logo.png"
 
-  description = "Exploring life, humanity and the world through stories, poetry and reflection."
+  description = "I sift the world through the sieve of words."
 
   # copyright = "Copy, _right?_ :thinking_face:"
 
@@ -33,12 +34,13 @@ title = "Pirikli"
 
 [params.author]
   name = "Pirikli"
-  headline = "Multilingual Writer & Storyteller"
+  headline = "I sift the world through the sieve of words."
 
-  email = "pirikliartan@gail.com"
+
+  email = "pirikliartan@gmail.com"
   image = "images/profile.jpg"
-  # imageQuality = 96
-  # bio = "A little bit about you"
+  imageQuality = 96
+  bio = "Multilingual Writer & Storyteller"
 
   # links = [
   #   { email = "mailto:hello@example.com" },
@@ -100,3 +102,4 @@ title = "Pirikli"
   #   { codeberg = "https://codeberg.org/username" },
   #   { printables = "https://www.printables.com/@username" },
   # ]
+

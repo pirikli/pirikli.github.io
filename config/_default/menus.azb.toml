@@ -1,19 +1,58 @@
-﻿[[main]]
+﻿
+# =========================================================
+# PIRIKLI — SOUTH AZERBAIJANI NAVIGATION
+# Blowfish v3.11.0
+# =========================================================
+
+# 01. یازی
+
+[[main]]
+  identifier = "yazi"
   name = "یازی"
-  pageRef = "/یازی‌لار"
+  pageRef = "/یازی"
   weight = 10
 
 [[main]]
+  identifier = "qoshug"
+  name = "قوشوق"
+  pageRef = "یازی/قوشوق/"
+  parent = "yazi"
+  weight = 10
+
+[[main]]
+  identifier = "oyku"
+  name = "اؤیکو"
+  pageRef = "یازی/اؤیکو/"
+  parent = "yazi"
+  weight = 20
+
+[[main]]
+  identifier = "maqale"
+  name = "مقاله"
+  pageRef = "یازی/مقاله/"
+  parent = "yazi"
+  weight = 30
+
+# 02. گونده لیک
+
+[[main]]
+  identifier = "journal"
   name = "گونده لیک"
   pageRef = "/گونده‌لیک"
   weight = 20
 
+# 03. کیمم
+
 [[main]]
+  identifier = "about"
   name = "کیمم"
   pageRef = "/about-azb"
   weight = 30
 
+# 04. اؤزگئچمیش
+
 [[main]]
+  identifier = "cv"
   name = "اؤزگئچمیش"
   pageRef = "/cv-azb"
   weight = 40

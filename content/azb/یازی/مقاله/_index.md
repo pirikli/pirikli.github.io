@@ -1,4 +1,4 @@
 ﻿---
-title: "Kesli"
+title: "مقاله"
 draft: false
 ---

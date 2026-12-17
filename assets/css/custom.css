@@ -1,3 +1,4 @@
+
 /* =========================================================
    PIRIKLI — CUSTOM STYLES
    Theme: Blowfish v3.11.0
@@ -24,7 +25,7 @@
   font-family: "B Titr";
   src: url("/fonts/B-Titr-Bold.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -552,7 +553,7 @@ html[lang="azb-Arab"] body {
 
 html[lang="azb-Arab"] body h1 {
   font-family: var(--azb-title-font);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -573,6 +574,26 @@ html[lang="azb-Arab"] body input,
 html[lang="azb-Arab"] body select,
 html[lang="azb-Arab"] body textarea {
   font-family: var(--azb-body-font);
+}
+
+/* South Azerbaijani site identity and header navigation */
+
+/* Site title and desktop/mobile menu labels */
+
+html[lang="azb-Arab"] .main-menu > a,
+html[lang="azb-Arab"] .main-menu nav a {
+  font-family: var(--azb-title-font);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Homepage author headline */
+
+html[lang="azb-Arab"] .homepage-full-bleed article > header > h2 {
+  font-family: var(--azb-title-font);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.8;
 }
 
 /* Preserve code and icon typography */

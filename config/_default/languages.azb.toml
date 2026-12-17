@@ -8,14 +8,14 @@ locale = "azb"
 contentDir = "content/azb"
 label = "South Azerbaijani"
 weight = 2
-title = "Pirikli"
+title = "پیریکلی"
 
 # ----------------------------------------
 # Language and interface settings
 # ----------------------------------------
 
 [params]
-  displayName = "AZB"
+  displayName = "تورکجه"
   isoCode = "azb-Arab"
   rtl = true
   dateFormat = "2 January 2006"

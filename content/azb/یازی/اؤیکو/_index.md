@@ -1,4 +1,4 @@
 ﻿---
-title: "Oyku"
+title: "اؤیکو"
 draft: false
 ---

@@ -1,19 +1,72 @@
-﻿[[main]]
+﻿
+# =========================================================
+# PIRIKLI — ENGLISH NAVIGATION
+# Blowfish v3.11.0
+# =========================================================
+
+# 01. WRITING
+
+[[main]]
+  identifier = "writing"
   name = "Writing"
   pageRef = "/writing"
   weight = 10
 
 [[main]]
+  identifier = "poetry"
+  name = "Poetry"
+  pageRef = "/writing/poetry"
+  parent = "writing"
+  weight = 10
+
+[[main]]
+  identifier = "kidsPoems"
+  name = "Kids' Poems"
+  pageRef = "/writing/poetry/kids-poems"
+  parent = "poetry"
+  weight = 10
+
+[[main]]
+  identifier = "shortPoems"
+  name = "Short Poems"
+  pageRef = "/writing/poetry/short-poems"
+  parent = "poetry"
+  weight = 20
+
+[[main]]
+  identifier = "stories"
+  name = "Stories"
+  pageRef = "/writing/stories"
+  parent = "writing"
+  weight = 20
+
+[[main]]
+  identifier = "essays"
+  name = "Essays"
+  pageRef = "/writing/essays"
+  parent = "writing"
+  weight = 30
+
+# 02. JOURNAL
+
+[[main]]
+  identifier = "journal"
   name = "Journal"
   pageRef = "/journal"
   weight = 20
 
+# 03. ABOUT
+
 [[main]]
+  identifier = "about"
   name = "About"
   pageRef = "/about-en"
   weight = 30
 
+# 04. CV
+
 [[main]]
+  identifier = "cv"
   name = "CV"
   pageRef = "/cv-en"
   weight = 40

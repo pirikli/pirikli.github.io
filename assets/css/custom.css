@@ -1,3 +1,4 @@
+
 /* =========================================================
    PIRIKLI — CUSTOM STYLES
    Theme: Blowfish v3.11.0
@@ -13,6 +14,20 @@
    08. Social icon interaction and sizing
    09. Homepage portrait interaction
    ========================================================= */
+
+/* =========================================================
+   SHARED FONT — B TITR
+   Hosted locally for all browsers and devices.
+   ========================================================= */
+
+@font-face {
+  font-family: "B Titr";
+  src: url("/fonts/B-Titr-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 
 /* =========================================================
    SHARED FONT — VAZIRMATN
@@ -206,6 +221,7 @@ html.dark .homepage-full-bleed article section.prose > ul > li > a {
    05. HOMEPAGE TYPOGRAPHY AND TEXT SHADOWS
    Homepage only — other pages follow Blowfish defaults.
    ========================================================= */
+
 /* Light mode: improve profile title and subtitle contrast */
 
 html:not(.dark) .homepage-full-bleed article h1 {
@@ -215,6 +231,7 @@ html:not(.dark) .homepage-full-bleed article h1 {
 html:not(.dark) .homepage-full-bleed article h2 {
   color: #39434b;
 }
+
 /* Light mode: soft light halo */
 
 html:not(.dark) .homepage-full-bleed article h1,
@@ -465,6 +482,7 @@ html[lang="azb-Arab"] {
 
   --azb-title-font:
     "B Titr",
+    "IBM Plex Sans Arabic",
     "Vazirmatn CV",
     sans-serif;
 }

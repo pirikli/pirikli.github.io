@@ -1,3 +1,4 @@
+
 /* =========================================================
    PIRIKLI CV
    Refined document design, integrated with Blowfish.
@@ -821,36 +822,27 @@ footer a:hover .contact-icon {
 
 /* =========================================================
    19. SOUTH AZERBAIJANI TYPOGRAPHY
+   Uses shared font stacks from custom.css.
    Applies only to the RTL CV.
    ========================================================= */
 
-/* Font stacks. */
+/* Body font: shared South Azerbaijani site typography. */
 
 #pirikli-cv[dir="rtl"] {
-  --cv-azb-body-font:
-    Calibri,
-    "Vazirmatn CV",
-    sans-serif;
-
-  --cv-azb-title-font:
-    "B Titr",
-    "Vazirmatn CV",
-    sans-serif;
-
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
 }
 
-/* Main name: B Titr. */
+/* Main name: shared B Titr title font. */
 
 #pirikli-cv[dir="rtl"] h1 {
-  font-family: var(--cv-azb-title-font);
+  font-family: var(--azb-title-font);
   letter-spacing: 0;
 }
 
-/* Section headings: Calibri Bold. */
+/* Section headings. */
 
 #pirikli-cv[dir="rtl"] h2 {
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -860,7 +852,7 @@ footer a:hover .contact-icon {
 /* Professional summary. */
 
 #pirikli-cv[dir="rtl"] .summary {
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
   font-weight: 400;
 }
 
@@ -868,19 +860,17 @@ footer a:hover .contact-icon {
 
 #pirikli-cv[dir="rtl"] .job h3,
 #pirikli-cv[dir="rtl"] .edu h3 {
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
   font-weight: 700;
 }
 
 /* Buttons. */
 
 #pirikli-cv[dir="rtl"] .btn {
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
 }
 
-/* Remaining CV text inherits the RTL body font.
-   This explicit group also covers elements that may later
-   receive independent font declarations. */
+/* Remaining CV text. */
 
 #pirikli-cv[dir="rtl"] .tags,
 #pirikli-cv[dir="rtl"] .contact,
@@ -891,5 +881,5 @@ footer a:hover .contact-icon {
 #pirikli-cv[dir="rtl"] .job .org,
 #pirikli-cv[dir="rtl"] .edu .org,
 #pirikli-cv[dir="rtl"] .cv-footer {
-  font-family: var(--cv-azb-body-font);
+  font-family: var(--azb-body-font);
 }

@@ -27,6 +27,7 @@
    16. Social icon styling
    17. Responsive layout
    18. Print layout
+   19. South Azerbaijani typography
 
    LANGUAGE AND DIRECTION
    English: LTR (default).
@@ -815,4 +816,80 @@ footer a:hover .contact-icon {
   #pirikli-cv .cv-footer {
     display: none;
   }
+}
+
+
+/* =========================================================
+   19. SOUTH AZERBAIJANI TYPOGRAPHY
+   Applies only to the RTL CV.
+   ========================================================= */
+
+/* Font stacks. */
+
+#pirikli-cv[dir="rtl"] {
+  --cv-azb-body-font:
+    Calibri,
+    "Vazirmatn CV",
+    sans-serif;
+
+  --cv-azb-title-font:
+    "B Titr",
+    "Vazirmatn CV",
+    sans-serif;
+
+  font-family: var(--cv-azb-body-font);
+}
+
+/* Main name: B Titr. */
+
+#pirikli-cv[dir="rtl"] h1 {
+  font-family: var(--cv-azb-title-font);
+  letter-spacing: 0;
+}
+
+/* Section headings: Calibri Bold. */
+
+#pirikli-cv[dir="rtl"] h2 {
+  font-family: var(--cv-azb-body-font);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+}
+
+/* Professional summary. */
+
+#pirikli-cv[dir="rtl"] .summary {
+  font-family: var(--cv-azb-body-font);
+  font-weight: 400;
+}
+
+/* Job and education titles. */
+
+#pirikli-cv[dir="rtl"] .job h3,
+#pirikli-cv[dir="rtl"] .edu h3 {
+  font-family: var(--cv-azb-body-font);
+  font-weight: 700;
+}
+
+/* Buttons. */
+
+#pirikli-cv[dir="rtl"] .btn {
+  font-family: var(--cv-azb-body-font);
+}
+
+/* Remaining CV text inherits the RTL body font.
+   This explicit group also covers elements that may later
+   receive independent font declarations. */
+
+#pirikli-cv[dir="rtl"] .tags,
+#pirikli-cv[dir="rtl"] .contact,
+#pirikli-cv[dir="rtl"] .langs,
+#pirikli-cv[dir="rtl"] .list,
+#pirikli-cv[dir="rtl"] .job .when,
+#pirikli-cv[dir="rtl"] .edu .when,
+#pirikli-cv[dir="rtl"] .job .org,
+#pirikli-cv[dir="rtl"] .edu .org,
+#pirikli-cv[dir="rtl"] .cv-footer {
+  font-family: var(--cv-azb-body-font);
 }

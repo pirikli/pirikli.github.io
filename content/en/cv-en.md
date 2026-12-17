@@ -33,12 +33,12 @@ translationKey: "cv"
             <li>Storyteller &amp; literary writer</li>
             <li>Narrative content</li>
             <li>Translation (Azerbaijani Turkic ↔ English)</li>
-            <li>Language teaching &amp; curriculum</li>
+            <li>Language teaching through stories</li>
             <li>Fiction &amp; poetry</li>
           </ul>
         </div>
       </div>
-    
+
 <ul class="contact">
   <li>
     <a href="https://pirikli.com"
@@ -96,9 +96,9 @@ translationKey: "cv"
         <h2>Professional Summary</h2>
         <p class="summary">
           Storyteller and literary writer working in Azerbaijani Turkic and English.
-          Author of a prize-winning short story and published poetry. Twelve years
+          Author of a prize-winning short story and published poetry. Over twelve years
           of institutional writing and public communication in Iran, now applied
-          to narrative work, bilingual translation and editing, and language
+          to narrative work, bilingual translation, and language
           teaching. Teaches vocabulary and language through context. Writes short
           original stories built around target words, then teaches them so that
           meaning, usage and recall come from the story. Developing this into a
@@ -138,11 +138,11 @@ translationKey: "cv"
             fiction, poetry, creative non-fiction, case-story writing
           </li>
           <li>
-            <strong>Bilingual translation and editing:</strong>
+            <strong>Bilingual translation:</strong>
             Azerbaijani Turkic ↔ English
           </li>
           <li>
-            <strong>Language teaching through context:</strong>
+            <strong>Language teaching through stories:</strong>
             original short stories built around target vocabulary, designed to
             teach meaning, usage and retention
           </li>
@@ -154,7 +154,7 @@ translationKey: "cv"
             <strong>Public communication:</strong>
             speaking at councils and public events, protocol
           </li>
-          <li>Editing and proofreading</li>
+          <li>Editing and proofreading in Azerbaijani Turkic and Persian</li>
           <li>
             <strong>Tools:</strong>
             AI-assisted learning, ideation and editing (with human review),
@@ -168,7 +168,7 @@ translationKey: "cv"
           <div class="when">May 2025 – Present</div>
           <div class="body">
             <h3>Independent Writer, Translator and Storyteller</h3>
-            <p class="org">Self-employed · Iran</p>
+            <p class="org">Independent practice · Iran</p>
             <ul class="list">
               <li>
                 Writes poetry, short fiction and creative non-fiction in
@@ -193,11 +193,11 @@ translationKey: "cv"
         <article class="job">
           <div class="when">Oct 2026 – Present</div>
           <div class="body">
-            <h3>Volunteer Language Facilitator</h3>
+            <h3>Volunteer Language Teaching Facilitator</h3>
             <p class="org">Teacher-training workshop, Azerbaijani Turkic · Iran</p>
             <ul class="list">
               <li>
-                Facilitate a vocabulary and reading subgroup of volunteer
+                Teach and facilitate a vocabulary and reading subgroup of volunteer
                 learners of Azerbaijani Turkic.
               </li>
               <li>
@@ -227,10 +227,10 @@ translationKey: "cv"
           </div>
         </article>
         <article class="job">
-          <div class="when">Oct 2012 – Apr 2025</div>
+          <div class="when">Oct 2012 – Present</div>
           <div class="body">
             <h3>Public Administration: Communication and Writing (County level)</h3>
-            <p class="org">Iran · about 12 years</p>
+            <p class="org">Iran · On unpaid leave since April 2025</p>
             <ul class="list">
               <li>
                 Wrote official correspondence, press communications,
@@ -288,7 +288,7 @@ translationKey: "cv"
         <div class="edu">
           <div class="when">2008 – 2011</div>
           <div>
-            <h3>M.A. Political Science and International Relations</h3>
+            <h3>M.A. International Relations</h3>
             <div class="org">University of Tehran</div>
           </div>
         </div>

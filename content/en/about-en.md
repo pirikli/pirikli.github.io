@@ -127,13 +127,13 @@ I use generative AI tools to **learn, generate ideas, edit, and build projects**
 
 **If you work in any of these fields and think my work could be useful to yours, you can reach me through the links at the bottom of this page.**
 
-<div class="about-contact-pointer">
+<div class="about-contact-pointer nozoom">
   <img
     src="/images/icons/pointer.png"
     alt="Arrow pointing towards the links below"
     width="55"
     height="55"
     loading="lazy"
-    decoding="async"
+    decoding="async"	
   >
 </div>

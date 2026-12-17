@@ -14,6 +14,19 @@
    09. Homepage portrait interaction
    ========================================================= */
 
+/* =========================================================
+   SHARED FONT — VAZIRMATN
+   Used as the fallback for South Azerbaijani typography.
+   ========================================================= */
+
+@font-face {
+  font-family: "Vazirmatn CV";
+  src: url("/fonts/Vazirmatn-wght.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 
 /* =========================================================
    01. HOMEPAGE LAYOUT
@@ -435,4 +448,65 @@ img[src*="/images/social/"] {
 img[src*="profile_hu_"] {
   pointer-events: none !important;
   cursor: default !important;
+}
+
+
+/* =========================================================
+   10. SOUTH AZERBAIJANI — SITE-WIDE TYPOGRAPHY
+   English typography remains unchanged.
+   CV-specific typography remains controlled by cv.css.
+   ========================================================= */
+
+html[lang="azb-Arab"] {
+  --azb-body-font:
+    Calibri,
+    "Vazirmatn CV",
+    sans-serif;
+
+  --azb-title-font:
+    "B Titr",
+    "Vazirmatn CV",
+    sans-serif;
+}
+
+/* General South Azerbaijani text */
+
+html[lang="azb-Arab"] body {
+  font-family: var(--azb-body-font);
+}
+
+/* Main page and article titles */
+
+html[lang="azb-Arab"] body h1 {
+  font-family: var(--azb-title-font);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Secondary headings */
+
+html[lang="azb-Arab"] body h2,
+html[lang="azb-Arab"] body h3 {
+  font-family: var(--azb-body-font);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Interface and supporting text */
+
+html[lang="azb-Arab"] body nav,
+html[lang="azb-Arab"] body button,
+html[lang="azb-Arab"] body input,
+html[lang="azb-Arab"] body select,
+html[lang="azb-Arab"] body textarea {
+  font-family: var(--azb-body-font);
+}
+
+/* Preserve code and icon typography */
+
+html[lang="azb-Arab"] body pre,
+html[lang="azb-Arab"] body code,
+html[lang="azb-Arab"] body kbd,
+html[lang="azb-Arab"] body samp {
+  font-family: monospace;
 }

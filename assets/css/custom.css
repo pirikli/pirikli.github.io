@@ -1,4 +1,3 @@
-
 /* =========================================================
    PIRIKLI — CUSTOM STYLES
    Theme: Blowfish v3.11.0
@@ -13,6 +12,7 @@
    07. About page
    08. Social icon interaction and sizing
    09. Homepage portrait interaction
+   10. South Azerbaijani site-wide typography
    ========================================================= */
 
 /* =========================================================
@@ -25,6 +25,60 @@
   src: url("/fonts/B-Titr-Bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
+  font-display: swap;
+}
+
+
+/* =========================================================
+   SHARED FONT — CALIBRI
+   Hosted locally for consistent typography across devices.
+   ========================================================= */
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibri.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibribold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibriitalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibribolditalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibrilight.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibri Web";
+  src: url("/fonts/Calibrilightitalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300;
   font-display: swap;
 }
 
@@ -476,6 +530,7 @@ img[src*="profile_hu_"] {
 
 html[lang="azb-Arab"] {
   --azb-body-font:
+    "Calibri Web",
     Calibri,
     "Vazirmatn CV",
     sans-serif;
